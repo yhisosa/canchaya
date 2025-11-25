@@ -205,18 +205,21 @@
 <body>
 
 <div class="topbar">
-    <a class="brand" href="{% url 'usuarios:home' %}">⚽ CanchaYa</a>
-    <div class="navlinks">
-        <a href="{% url 'usuarios:home' %}">Inicio</a>
-        <a href="#seccion-canchas">Canchas</a>
-        <a href="{% url 'reservas:listar_reservas' %}">Mis Reservas</a>
-        <a href="{% url 'usuarios:logout' %}" style="color:#e11d48; font-weight:600;">
-            Cerrar sesión
-        </a>
-    </div>
+    <a class="brand" href="{% url 'usuarios:home' %}">⚽ CanchaYa</a>
+    <div class="navlinks">
+        <a href="{% url 'usuarios:home' %}">Inicio</a>
+        <a href="#seccion-canchas">Canchas</a>
+        <a href="{% url 'reservas:listar_reservas' %}">Mis Reservas</a>
+        
+                <a href="{% url 'usuarios:logout' %}" style="color:#e11d48; font-weight:600;">
+            Cerrar sesión
+        </a>
+        
+                <a href="{% url 'usuarios:login' %}" style="color:var(--primary); font-weight:600;"> 
+            Iniciar sesión
+        </a>
+    </div>
 </div>
-
-
   <!-- HERO -->
   <div class="hero" role="banner">
     <div class="inner">
@@ -271,11 +274,11 @@
         {# Cada card renderiza una cancha; incluimos atributos data-* para filtrado y paginado #}
         {% for cancha in canchas %}
         <article class="card" data-region="{{ cancha.recinto.ubicacion }}" data-tipo="{{ cancha.tipo_superficie }}" data-precio="{{ cancha.precio }}">
-          <!-- imagen: usa MEDIA si existe; si no, fallback al archivo demo en /mnt/data/... -->
+          
           {% if cancha.imagen %}
             <img class="thumb" src="{{ cancha.imagen.url }}" alt="Imagen {{ cancha.nombre }}">
           {% else %}
-            <!-- demo fallback usando el archivo cargado en entorno -->
+            
             <img class="thumb" src="/mnt/data/1170ec8e-5719-45e1-8779-caea5038e08b.png" alt="Fallback imagen cancha">
           {% endif %}
 
@@ -340,9 +343,9 @@
         renderPager(Math.ceil(filteredCards().length / pageSize), pageIndex);
       }
 
-      // Filter logic
+      
       function filteredCards(){
-        // start from original order but only those currently matched by filters
+        
         return cards.filter(card => card.matches && card.matches !== false && card.style.display !== 'none' ? true : true);
       }
 

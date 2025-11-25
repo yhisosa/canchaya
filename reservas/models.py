@@ -1,26 +1,35 @@
+# reservas/models.py
+
 from django.db import models
-from usuarios.models import Usuario
-from canchas.models import Cancha
+from canchas.models import Cancha 
+from usuarios.models import Usuario 
 
 class Reserva(models.Model):
-
-    ESTADOS = [
-        ('pendiente', 'Pendiente'),
-        ('confirmada', 'Confirmada'),
-        ('cancelada', 'Cancelada'),
-    ]
-
+    
     usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE)
     cancha = models.ForeignKey(Cancha, on_delete=models.CASCADE)
+    
+   
     fecha_reserva = models.DateField()
     hora_inicio = models.TimeField()
     hora_fin = models.TimeField()
+    
 
-    estado = models.CharField(
-        max_length=20,
-        choices=ESTADOS,
-        default='pendiente'
+    cantidad_jugadores = models.PositiveIntegerField(default=10)
+
+    # Estado de la Reserva
+    ESTADOS = (
+        ('Pendiente', 'Pendiente de Pago'),
+        ('Confirmada', 'Confirmada'),
+        ('Cancelada', 'Cancelada'),
     )
+    estado = models.CharField(max_length=20, choices=ESTADOS, default='Pendiente')
+    
+  
+
+    class Meta:
+
+        unique_together = ('cancha', 'fecha_reserva', 'hora_inicio') 
 
     def __str__(self):
-        return f"{self.usuario.username} - {self.cancha.nombre} ({self.fecha_reserva})"
+        return f"Reserva de {self.usuario.username} en {self.cancha.nombre} ({self.fecha_reserva})"
